@@ -8,6 +8,13 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.3.0](https://gitlab.com/embinotec/embinotec-esphome-ec) - 2026-12-11
+
+### Added
+
+- WiFi Channel State Information to detect human presence. ([#1](https://gitlab.com/embinotec/embinotec-esphome-ec/issues/1))
+
+
 ## [0.2.3](https://gitlab.com/embinotec/embinotec-esphome-ec) - 2026-12-11
 
 ### Added
