@@ -1,0 +1,31 @@
+## release.yml - Release-Workflow für embinotec-esphome projects
+name: release
+
+## Tag pushen (z. B. v1.0.2), dann läuft alles automatisch:
+##   Firmware bauen -> Release mit Notes + Firmware anlegen -> bereinigtes ZIP anhängen
+##   -> Changelog schreiben -> GitHub Pages mit aktueller manifest.json deployen
+## Alles in einem Workflow, damit die Schritte aufeinander warten. Ein mit GITHUB_TOKEN
+## angelegtes Release löst sonst keine weiteren Workflows aus.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  ## Layout: esphome/<besitzer>/<repo>.yaml (wie in ci.yml)
+  TAG: ${{ github.ref_name }}
+
+jobs:
+  changelog:
+    name: 📝 Changelog schreiben
+    
+    ## Pre-Releases verbrauchen die towncrier-Fragmente nicht
+    if: ${{ !contains(github.ref_name, '-') }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-changelog.yml
+    with:
+      tag: ${{ github.ref_name }}
+
