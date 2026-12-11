@@ -40,20 +40,11 @@ components/
     wifi_csi.cpp
 ```
 
-In der YAML:
+Aus einem Git-Repository:
 
 ```yaml
 external_components:
-  - source:
-      type: local
-      path: components
-```
-
-Oder aus einem Git-Repository:
-
-```yaml
-external_components:
-  - source: github://USER/REPO
+  - source: github://embinotec/embinotec-esphome-ec.git)
     components: [wifi_csi]
 ```
 
