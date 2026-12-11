@@ -176,9 +176,9 @@ bool WifiCsiComponent::start_ping_() {
     this->ping_handle_ = nullptr;
     return false;
   }
-  err = esp_ping_start_session(this->ping_handle_);
+  err = esp_ping_start(this->ping_handle_);
   if (err != ESP_OK) {
-    ESP_LOGE(TAG, "esp_ping_start_session failed: %s", esp_err_to_name(err));
+    ESP_LOGE(TAG, "esp_ping_start failed: %s", esp_err_to_name(err));
     esp_ping_delete_session(this->ping_handle_);
     this->ping_handle_ = nullptr;
     return false;

@@ -45,7 +45,8 @@ Aus einem Git-Repository:
 ```yaml
 external_components:
   - source: github://embinotec/embinotec-esphome-ec.git)
-    components: [wifi_csi]
+    components: [wifi-csi]
+    refresh: always
 ```
 
 ## Minimalbeispiel
@@ -76,7 +77,7 @@ external_components:
       type: local
       path: components
 
-wifi_csi:
+wifi-csi:
   motion:
     name: "WLAN Bewegung"
   score:
