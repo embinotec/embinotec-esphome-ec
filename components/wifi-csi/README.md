@@ -44,7 +44,7 @@ Aus einem Git-Repository:
 
 ```yaml
 external_components:
-  - source: github://embinotec/embinotec-esphome-ec.git)
+  - source: github://embinotec/embinotec-esphome-ec
     components: [wifi-csi]
     refresh: always
 ```
