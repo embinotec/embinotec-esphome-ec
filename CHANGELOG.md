@@ -8,6 +8,13 @@ All notable changes to this project/product will be documented in this file.
 
 <!-- towncrier release notes start -->
 
+## [0.3.1](https://gitlab.com/embinotec/embinotec-esphome-ec) - 2026-12-11
+
+### Fixed
+
+- set\_update\_interval, sp\_ping\_start\_session ([#931c9f1](https://gitlab.com/embinotec/embinotec-esphome-ec/issues/931c9f1))
+
+
 ## [0.3.0](https://gitlab.com/embinotec/embinotec-esphome-ec) - 2026-12-11
 
 ### Added
