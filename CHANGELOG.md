@@ -1,4 +1,4 @@
-# embinotec esphome weatherstaion CHANGELOG
+# embinotec esphome external components CHANGELOG
 
 All notable changes to this project/product will be documented in this file.
 
