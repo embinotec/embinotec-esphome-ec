@@ -80,8 +80,12 @@ external_components:
 wifi-csi:
   motion:
     name: "WLAN Bewegung"
+    id: wifi_move
   score:
     name: "WLAN Bewegungs-Score"
+    id: wifi_move_id
+  threshold_on: 4.0
+  threshold_off: 2.4
 ```
 
 ## Konfigurationsoptionen
