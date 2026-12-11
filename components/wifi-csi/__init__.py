@@ -3,7 +3,6 @@ import esphome.config_validation as cv
 from esphome.components import binary_sensor, esp32, sensor
 from esphome.const import (
     CONF_ID,
-    CONF_UPDATE_INTERVAL,
     DEVICE_CLASS_MOTION,
     STATE_CLASS_MEASUREMENT,
 )
@@ -47,9 +46,6 @@ CONFIG_SCHEMA = cv.All(
             ),
             # Anzahl Pakete im gleitenden Fenster
             cv.Optional(CONF_WINDOW_SIZE, default=100): cv.int_range(min=20, max=500),
-            cv.Optional(
-                CONF_UPDATE_INTERVAL, default="1s"
-            ): cv.positive_time_period_milliseconds,
             cv.Optional(CONF_THRESHOLD_ON, default=2.0): cv.positive_float,
             cv.Optional(CONF_THRESHOLD_OFF, default=1.2): cv.positive_float,
             # Haltezeit, bevor "keine Bewegung" gemeldet wird
@@ -63,7 +59,7 @@ CONFIG_SCHEMA = cv.All(
             # Standard: Gateway aus der DHCP-Konfiguration
             cv.Optional(CONF_PING_TARGET): cv.ipv4address,
         }
-    ).extend(cv.COMPONENT_SCHEMA),
+    ).extend(cv.polling_component_schema("1s")),
     _validate,
     cv.only_on_esp32,
 )
@@ -83,7 +79,6 @@ async def to_code(config):
         cg.add(var.set_score_sensor(s))
 
     cg.add(var.set_window_size(config[CONF_WINDOW_SIZE]))
-    cg.add(var.set_update_interval_ms(config[CONF_UPDATE_INTERVAL].total_milliseconds))
     cg.add(var.set_threshold_on(config[CONF_THRESHOLD_ON]))
     cg.add(var.set_threshold_off(config[CONF_THRESHOLD_OFF]))
     cg.add(var.set_off_delay_ms(config[CONF_OFF_DELAY].total_milliseconds))

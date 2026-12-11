@@ -21,17 +21,17 @@ namespace wifi_csi {
 /// und damit die Form des Amplitudenspektrums. Pro Paket wird die "Turbulenz"
 /// (Standardabweichung / Mittelwert der Amplituden über die Subträger) berechnet;
 /// die Streuung dieser Größe über ein gleitendes Fenster ist der Bewegungs-Score.
-class WifiCsiComponent : public Component {
+class WifiCsiComponent : public PollingComponent {
  public:
   void setup() override;
   void loop() override;
+  void update() override;
   void dump_config() override;
   float get_setup_priority() const override { return setup_priority::AFTER_WIFI; }
 
   void set_motion_sensor(binary_sensor::BinarySensor *s) { this->motion_ = s; }
   void set_score_sensor(sensor::Sensor *s) { this->score_ = s; }
   void set_window_size(uint16_t v) { this->window_size_ = v; }
-  void set_update_interval_ms(uint32_t v) { this->update_interval_ms_ = v; }
   void set_threshold_on(float v) { this->threshold_on_ = v; }
   void set_threshold_off(float v) { this->threshold_off_ = v; }
   void set_off_delay_ms(uint32_t v) { this->off_delay_ms_ = v; }
@@ -51,7 +51,6 @@ class WifiCsiComponent : public Component {
   sensor::Sensor *score_{nullptr};
 
   uint16_t window_size_{100};
-  uint32_t update_interval_ms_{1000};
   float threshold_on_{2.0f};
   float threshold_off_{1.2f};
   uint32_t off_delay_ms_{30000};
@@ -73,7 +72,6 @@ class WifiCsiComponent : public Component {
   esp_ping_handle_t ping_handle_{nullptr};
   bool csi_started_{false};
   uint32_t last_try_{0};
-  uint32_t last_update_{0};
   uint32_t last_total_{0};
   uint32_t last_active_{0};
   uint32_t last_warn_{0};
